@@ -9,13 +9,17 @@ $Theme = @{
 
 # ASCII Logo
 $Logo = @"
-   ██████╗██╗   ██╗██████╗ ███████╗ ██████╗ ██████╗      ██████╗ ██████╗  ██████╗   
-  ██╔════╝██║   ██║██╔══██╗██╔════╝██╔═══██╗██╔══██╗     ██╔══██╗██╔══██╗██╔═══██╗  
-  ██║     ██║   ██║██████╔╝███████╗██║   ██║██████╔╝     ██████╔╝██████╔╝██║   ██║  
-  ██║     ██║   ██║██╔══██╗╚════██║██║   ██║██╔══██╗     ██╔═══╝ ██╔══██╗██║   ██║  
-  ╚██████╗╚██████╔╝██║  ██║███████║╚██████╔╝██║  ██║     ██║     ██║  ██║╚██████╔╝  
-   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝     ╚═╝     ╚═╝  ╚═╝ ╚═════╝  
+   ██████╗██╗   ██╗██████╗ ███████╗ ██████╗ ██████╗     ██╗   ██╗██╗██████╗ 
+  ██╔════╝██║   ██║██╔══██╗██╔════╝██╔═══██╗██╔══██╗    ██║   ██║██║██╔══██╗
+  ██║     ██║   ██║██████╔╝███████╗██║   ██║██████╔╝    ██║   ██║██║██████╔╝
+  ██║     ██║   ██║██╔══██╗╚════██║██║   ██║██╔══██╗    ╚██╗ ██╔╝██║██╔═══╝ 
+  ╚██████╗╚██████╔╝██║  ██║███████║╚██████╔╝██║  ██║     ╚████╔╝ ██║██║     
+   ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚═════╝ ╚═╝  ╚═╝      ╚═══╝  ╚═╝╚═╝     
 "@
+
+# Author Information
+$Author = "toannx"
+$Repo = "nturalo76/cursor-vip-console"
 
 # Beautiful Output Function
 function Write-Styled {
@@ -43,7 +47,7 @@ function Write-Styled {
 # Get version number function
 function Get-LatestVersion {
     try {
-        $latestRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/nturalo76/cursor-vip-console/releases/latest"
+        $latestRelease = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest"
         return @{
             Version = $latestRelease.tag_name.TrimStart('v')
             Assets = $latestRelease.assets
@@ -59,7 +63,7 @@ Write-Host $Logo -ForegroundColor $Theme.Primary
 $releaseInfo = Get-LatestVersion
 $version = $releaseInfo.Version
 Write-Host "Version $version" -ForegroundColor $Theme.Info
-Write-Host "Created by nturalo76`n" -ForegroundColor $Theme.Info
+Write-Host "Created by $Author`n" -ForegroundColor $Theme.Info
 
 # Set TLS 1.2
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
